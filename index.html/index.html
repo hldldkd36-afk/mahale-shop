@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>محله استور - فروشگاه محله فاطمیه (AMM)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ------------ فونت و متا ------------ -->
+<style>
+@font-face {
+    font-family: 'Vazir';
+    src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font/dist/Vazir.woff2') format('woff2');
+}
+*{font-family:Vazir;margin:0;padding:0;box-sizing:border-box}
+:root{
+    --bg:#0d0d0f;
+    --card:#16161a;
+    --neon:#00fefc;
+    --neon2:#ff00ff;
+    --text:#fff;
+    --muted:#bfbfbf;
+    --success:#00ff99;
+    --danger:#ff6b6b;
+}
+body.light{
+    --bg:#f4f7fb;
+    --card:#ffffff;
+    --neon:#0066ff;
+    --neon2:#8a2be2;
+    --text:#0b1724;
+    --muted:#4b5563;
+    --success:#0b8a3e;
+    --danger:#c0392b;
+}
+body{
+    background:var(--bg);
+    color:var(--text);
+    padding-bottom:180px;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    min-height:100vh;
+}
+header{
+    background:linear-gradient(90deg, rgba(0,0,0,0.45), rgba(255,255,255,0.02));
+    padding:18px 16px;
+    text-align:center;
+    font-size:26px;
+    color:var(--neon);
+    box-shadow:0 4px 20px rgba(0,0,0,0.6);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+.container{
+    max-width:1180px;
+    margin:18px auto;
+    padding:0 12px;
+}
+.toolbar{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    justify-content:space-between;
+    margin:18px 0;
+    flex-wrap:wrap;
+}
+.left-tools{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+.right-tools{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+.btn{
+    display:inline-block;
+    background:#222;
+    border:1px solid rgba(255,255,255,0.06);
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    color:var(--neon);
+    text-decoration:none;
+    font-weight:600;
+    transition:0.18s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,0.35);}
+.btn-primary{
+    background:linear-gradient(90deg,var(--neon),var(--neon2));
+    color:#000;
+    border:none;
+}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);}
+.section-title{
+    font-size:22px;
+    color:var(--neon);
+    margin:18px 0 12px 0;
+    padding-right:12px;
+    border-right:3px solid var(--neon2);
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+    gap:18px;
+    padding:0;
+}
+.card{
+    background:var(--card);
+    padding:12px;
+    border-radius:10px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.35);
+    transition:0.25s;
+    display:flex;
+    flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,0.55);}
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:8px;
+}
+.card h3{
+    font-size:16px;
+    margin:10px 0 6px 0;
+    color:var(--text);
+}
+.meta,.price{color:var(--muted);font-size:13px;margin-bottom:6px}
+.card .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.card .actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+/* ------------------  مدیریت AMM ------------------ */
+.admin-btn{
+    display:inline-block;
+    background:#222;
+    border:1px solid var(--neon2);
+    padding:8px 12px;
+    margin-right:5px;
+    border-radius:8px;
+    cursor:pointer;
+    color:var(--neon);
+}
+.admin-panel{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(180deg, rgba(0,0,0,0.85), rgba(0,0,0,0.92));
+    padding:30px;
+    z-index:5000;
+    overflow:auto;
+}
+.admin-panel .panel-inner{
+    max-width:1100px;
+    margin:0 auto;
+    background:var(--card);
+    padding:18px;
+    border-radius:10px;
+    box-shadow:0 8px 36px rgba(0,0,0,0.6);
+}
+.admin-panel h2{color:var(--neon);margin-bottom:10px}
+.admin-grid{
+    display:grid;
+    grid-template-columns:1fr 320px;
+    gap:14px;
+}
+@media (max-width:900px){ .admin-grid{grid-template-columns:1fr} }
+.admin-list{max-height:420px;overflow:auto;padding:8px;border-radius:8px;background:rgba(255,255,255,0.02)}
+.admin-list .item{display:flex;gap:10px;align-items:center;padding:8px;border-bottom:1px dashed rgba(255,255,255,0.02)}
+.admin-list .item img{width:56px;height:56px;border-radius:6px;object-fit:cover}
+.modal{
+    display:none;
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(3px);
+    justify-content:center;
+    align-items:center;
+    z-index:9000;
+}
+.modal-content{
+    background:var(--card);
+    padding:18px;
+    width:92%;
+    max-width:560px;
+    border-radius:10px;
+    box-shadow:0 10px 36px rgba(0,0,0,0.6);
+}
+.modal-content h3{color:var(--neon2);margin-bottom:12px}
+.modal-content input[type="text"], .modal-content input[type="number"], .modal-content select, .modal-content textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.06);
+    color:var(--text);
+    border-radius:7px;
+}
+.modal-content .small{font-size:13px;color:var(--muted)}
+.dropzone{
+    border:2px dashed rgba(255,255,255,0.06);
+    padding:10px;
+    border-radius:8px;
+    text-align:center;
+    cursor:pointer;
+    margin-top:8px;
+}
+.dropzone.dragover{background:rgba(255,255,255,0.02);border-color:var(--neon)}
+footer{
+    width:100%;
+    text-align:center;
+    padding:18px;
+    background:linear-gradient(90deg, rgba(0,0,0,0.45), rgba(255,255,255,0.02));
+    color:var(--neon);
+    font-size:14px;
+    position:fixed;
+    bottom:0;
+    left:0;
+    box-shadow:0 -6px 20px rgba(0,0,0,0.6);
+}
+.toast{
+    position:fixed;
+    left:20px;
+    bottom:90px;
+    background:rgba(0,0,0,0.75);
+    color:var(--text);
+    padding:10px 14px;
+    border-radius:8px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.6);
+    z-index:9999;
+}
+.stats{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    justify-content:flex-start;
+}
+.stat{
+    padding:10px;
+    background:rgba(255,255,255,0.02);
+    border-radius:8px;
+    min-width:120px;
+    text-align:center;
+}
+.stat h4{margin-bottom:6px;color:var(--neon);font-size:14px}
+.stat p{color:var(--muted);font-size:13px}
+.pagination{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px}
+.page-btn{padding:8px 10px;border-radius:6px;background:transparent;border:1px solid rgba(255,255,255,0.04);cursor:pointer;color:var(--muted)}
+.page-btn.active{background:var(--neon);color:#000;border:none}
+.search-input{
+    padding:8px 12px;
+    border-radius:8px;
+    background:rgba(255,255,255,0.02);
+    border:1px solid rgba(255,255,255,0.04);
+    color:var(--text);
+    min-width:220px;
+}
+@media (max-width:600px){
+    .card img{height:160px}
+    .toolbar{flex-direction:column;align-items:stretch;gap:12px}
+}
+</style>
+
+
+<!-- Responsive & Neon fixes injected by assistant -->
+<style>
+/* prevent horizontal overflow on small devices */
+html,body{overflow-x:hidden!important}
+
+/* neon frame without affecting layout (uses outline instead of border) */
+body { outline: 6px solid transparent; box-shadow: 0 0 30px rgba(180,0,255,0.08) inset; }
+@media (min-width:320px){
+  body::before, body::after { content: ""; position: fixed; left: 6px; right: 6px; height: 6px; z-index: 9999; pointer-events: none; }
+  body::before { top: 6px; background: linear-gradient(90deg, #b400ff, #00fefc); border-radius:6px; box-shadow: 0 0 20px rgba(180,0,255,0.12); }
+  body::after { bottom: 6px; background: linear-gradient(90deg, #00fefc, #b400ff); border-radius:6px; box-shadow: 0 0 20px rgba(0,254,252,0.08); }
+  .site-edge-left, .site-edge-right { display:block; position:fixed; top:6px; bottom:6px; width:6px; z-index:9999; pointer-events:none; }
+  .site-edge-left{ left:6px; background: linear-gradient(180deg,#b400ff,#00fefc); border-radius:6px;}
+  .site-edge-right{ right:6px; background: linear-gradient(180deg,#00fefc,#b400ff); border-radius:6px;}
+}
+
+/* make images responsive and avoid fixed heights */
+.card img, .admin-list .item img, #imgPreview img { max-width:100%; height:auto; object-fit:cover; }
+
+/* grid adjustments */
+.grid{ grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap:14px; }
+@media (max-width:900px){ .grid{ grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .card img{ height:140px; } }
+@media (max-width:600px){ .grid{ grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); } .card{ min-height:200px } .card img{ height:120px; } .toolbar{ gap:8px; } .search-input{ min-width:unset; width:100%; } .left-tools{ flex-direction:column; align-items:stretch; } }
+
+/* container padding fix to respect neon edges */
+.container{ padding: 0 24px; box-sizing:border-box; max-width:1180px; margin: 18px auto; }
+
+/* footer spacing to avoid overlap on small screens */
+footer{ left: 12px !important; right: 12px !important; bottom: 8px !important; width: auto !important; }
+
+/* fix modal full screen on small devices */
+.modal-content{ max-height: 90vh; overflow:auto; }
+
+/* ensure admin panel inner has margin on small screens */
+.admin-panel .panel-inner{ margin: 12px !important; width: calc(100% - 24px); box-sizing:border-box; }
+
+/* reduce overly large shadows on small screens */
+@media (max-width:480px){
+  header, .modal-content, footer { box-shadow: none !important; }
+}
+
+/* accessibility: larger hit targets */
+.btn, .admin-btn, .page-btn { min-height:38px; padding:8px 12px; }
+
+</style>
+
+</head>
+<body>
+
+<header>
+    محله استور – فیلم و لوازم جانبی <small style="display:block;font-size:12px;color:var(--muted);margin-top:6px">نسخه پیشرفته | طراحی توسط خدمات کامپیوتری محله AMM </small>
+</header>
+
+<div class="container">
+
+    <!-- ابزار بالا: جستجو و فیلتر (حذف دکمه‌های افزودن سریع از این ناحیه) -->
+    <div class="toolbar" role="toolbar" aria-label="ابزار بالای صفحه">
+        <div class="left-tools">
+            <input id="globalSearch" class="search-input" placeholder="جستجو در عنوان، ژانر، قیمت..." aria-label="جستجو">
+            <select id="filterType" class="search-input" style="min-width:150px;">
+                <option value="all">همهٔ آیتم‌ها</option>
+                <option value="movie">فیلم‌ها</option>
+                <option value="access">لوازم جانبی</option>
+            </select>
+            <select id="sortBy" class="search-input" style="min-width:160px;">
+                <option value="newest">مرتب‌سازی: جدیدترین</option>
+                <option value="oldest">مرتب‌سازی: قدیمی‌ترین</option>
+                <option value="titleAsc">عنوان صعودی</option>
+                <option value="titleDesc">عنوان نزولی</option>
+                <option value="priceAsc">قیمت صعودی (لوازم)</option>
+                <option value="priceDesc">قیمت نزولی (لوازم)</option>
+            </select>
+        </div>
+
+        <div class="right-tools">
+            <button class="btn" onclick="openLogin()">ورود ادمین</button>
+            <button class="btn-ghost" id="themeToggle" onclick="toggleTheme()" title="تغییر حالت">حالت</button>
+        </div>
+    </div>
+
+    <!-- آمار (حذف وضعیت ادمین از آمار) -->
+    <div class="stats" style="margin-bottom:12px;">
+        <div class="stat">
+            <h4 id="totalItems">—</h4>
+            <p>کل آیتم‌ها</p>
+        </div>
+        <div class="stat">
+            <h4 id="totalMovies">—</h4>
+            <p>فیلم‌ها</p>
+        </div>
+        <div class="stat">
+            <h4 id="totalAccess">—</h4>
+            <p>لوازم جانبی</p>
+        </div>
+    </div>
+
+    <!-- ویترین فیلم‌ها -->
+    <h2 class="section-title">🎬 ویترین فیلم‌های محله</h2>
+    <div id="movieContainer">
+        <div class="grid" id="movieList" aria-live="polite"></div>
+        <div class="pagination" id="moviePagination"></div>
+    </div>
+
+    <!-- ویترین لوازم -->
+    <h2 class="section-title" style="margin-top:28px;">🎧 ویترین لوازم جانبی</h2>
+    <div id="accessContainer">
+        <div class="grid" id="accessList" aria-live="polite"></div>
+        <div class="pagination" id="accessPagination"></div>
+    </div>
+
+</div>
+
+<!-- پنل مدیریت (حالا همهٔ دکمه‌های افزودن/وارد/صادر/پاک کردن در اینجا هستند) -->
+<div class="admin-panel" id="adminPanel" aria-hidden="true">
+    <div class="panel-inner" role="dialog" aria-modal="true" aria-label="پنل مدیریت">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h2>پنل مدیریت حرفه‌ای</h2>
+            <div>
+                <button class="btn" onclick="closeAdminPanel()">بستن</button>
+                <button class="btn" onclick="logout()">خروج</button>
+            </div>
+        </div>
+
+        <div class="admin-grid" style="margin-top:12px;">
+            <div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                    <button class="admin-btn" onclick="openAddModal('movie')">➕ افزودن فیلم</button>
+                    <button class="admin-btn" onclick="openAddModal('access')">➕ افزودن لوازم</button>
+                    <button class="admin-btn" onclick="bulkDeleteSelected()">🗑 پاک کردن انتخابی</button>
+                    <button class="admin-btn" onclick="exportJSON()">⬇️ خروجی JSON</button>
+                    <button class="admin-btn" onclick="importJSON()">⬆️ وارد کردن JSON</button>
+                    <button class="admin-btn" onclick="clearAllData()">⚠️ پاک کردن همه</button>
+                </div>
+
+                <div style="margin-bottom:10px;">
+                    <input id="adminQuickFilter" class="search-input" placeholder="فیلتر سریع در پنل..." oninput="renderAdminList()" />
+                </div>
+
+                <div class="admin-list" id="adminList" tabindex="0">
+                    <!-- لیست آیتم‌ها به صورت داینامیک -->
+                </div>
+            </div>
+
+            <aside style="background:rgba(255,255,255,0.01);padding:12px;border-radius:8px;">
+                <h3 style="color:var(--neon);margin-bottom:8px">ابزار مدیریت</h3>
+                <p class="small">تنظیمات حساب و امنیت</p>
+
+                <div style="margin-top:10px;">
+                    <label class="small">تغییر رمز ادمین:</label>
+                    <input type="text" id="newAdminPass" placeholder="رمز جدید" />
+                    <button class="btn" onclick="changeAdminPassword()">ثبت رمز جدید</button>
+                    <p class="small" style="margin-top:6px;color:var(--muted)">رمز فعلی (برای ورود سریع): <strong id="currentPass">مشخص</strong></p>
+                </div>
+
+                <hr style="margin:12px 0;border:none;border-top:1px dashed rgba(255,255,255,0.04)" />
+
+                <div>
+                    <p class="small">نسخه پشتیبان:</p>
+                    <button class="btn" onclick="downloadBackup()">دانلود بک‌آپ</button>
+                    <button class="btn" onclick="restoreFromBackup()">بارگذاری بک‌آپ</button>
+                </div>
+
+                <hr style="margin:12px 0;border:none;border-top:1px dashed rgba(255,255,255,0.04)" />
+
+                <div>
+                    <p class="small">عملیات گروهی:</p>
+                    <button class="btn" onclick="selectAllAdmin()">انتخاب همه</button>
+                    <button class="btn" onclick="deselectAllAdmin()">لغو انتخاب</button>
+                </div>
+
+                <hr style="margin:12px 0;border:none;border-top:1px dashed rgba(255,255,255,0.04)" />
+
+                <div>
+                    <p class="small">آمار سریع:</p>
+                    <div style="display:flex;gap:8px;margin-top:8px;">
+                        <div style="padding:8px;background:rgba(255,255,255,0.02);border-radius:6px;">
+                            <p class="small">فیلم‌ها</p>
+                            <h4 id="adminStatMovies">0</h4>
+                        </div>
+                        <div style="padding:8px;background:rgba(255,255,255,0.02);border-radius:6px;">
+                            <p class="small">لوازم</p>
+                            <h4 id="adminStatAccess">0</h4>
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+    </div>
+</div>
+
+<!-- مودال افزودن / ویرایش (حذف فیلد موجودی از فرم) -->
+<div class="modal" id="modal">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-label="فرم افزودن">
+        <h3 id="modalTitle">افزودن</h3>
+
+        <label class="small">عنوان</label>
+        <input type="text" id="titleInput" placeholder="عنوان">
+
+        <label class="small">ژانر / توضیح</label>
+        <input type="text" id="infoInput" placeholder="ژانر (برای فیلم) یا توضیح/مشخصات (برای لوازم)">
+
+        <label class="small">سال ساخت (فقط برای فیلم‌ها)</label>
+        <input type="number" id="yearInput" placeholder="سال">
+
+        <div id="priceRow" style="display:none;">
+            <label class="small">قیمت (فقط لوازم)</label>
+            <input type="text" id="priceInput" placeholder="مثلاً ۱۹۹ تومان">
+        </div>
+
+        <label class="small">امتیاز (۰ تا ۵)</label>
+        <input type="number" id="ratingInput" placeholder="امتیاز" min="0" max="5" step="0.1">
+
+        <label class="small">تصویر (آپلود یا درگ کنید)</label>
+        <div class="dropzone" id="dropzone">تصویر را اینجا رها کنید یا کلیک کنید</div>
+        <input type="file" id="imgInput" accept="image/*" style="display:none">
+
+        <div style="display:flex;gap:8px;margin-top:12px;">
+            <button class="btn btn-primary" id="saveBtn" onclick="saveItem()">ذخیره</button>
+            <button class="btn" onclick="closeModal()">بستن</button>
+        </div>
+
+        <div style="margin-top:10px;">
+            <p class="small">پیش‌نمایش تصویر:</p>
+            <div id="imgPreview" style="width:100%;height:180px;background:rgba(255,255,255,0.02);border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden">
+                <span class="small" id="imgPreviewText">تصویری انتخاب نشده</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- توست ساده -->
+<div id="toast" class="toast" style="display:none"></div>
+
+<!-- فوتر -->
+<footer>
+    طراحی توسط محله استور | شماره تماس: 09935465937 | آدرس: شهرک فاطمیه، بعثت ۲۶
+</footer>
+
+<script>
+/* نسخه به‌روزشده:
+   - فقط ادمین بعد از ورود می‌تواند پست‌گذاری کند
+   - موجودی از همه‌جا حذف شد
+   - دکمه‌های افزودن سریع از نوار بالایی حذف شدند
+*/
+
+let isAdmin = false;
+let editIndex = null;
+let editType = null;
+let currentImageData = null;
+
+const PAGE_SIZE_MOVIE = 6;
+const PAGE_SIZE_ACCESS = 6;
+let moviePage = 1;
+let accessPage = 1;
+
+let movies = JSON.parse(localStorage.getItem("movies") || "[]");
+let access = JSON.parse(localStorage.getItem("access") || "[]");
+
+if(!localStorage.getItem("adminPassword")){
+    localStorage.setItem("adminPassword","@Amer1400");
+}
+
+let adminSelections = { movies: new Set(), access: new Set() };
+
+function toast(msg, time=3000){
+    const t = document.getElementById("toast");
+    t.innerText = msg;
+    t.style.display = "block";
+    setTimeout(()=>{ t.style.display = "none"; }, time);
+}
+
+function formatNumber(n){
+    if(!n && n!==0) return "—";
+    return n.toString();
+}
+
+function render(){
+    renderStats();
+    renderMovies();
+    renderAccess();
+    renderAdminList();
+}
+
+function renderStats(){
+    document.getElementById("totalItems").innerText = (movies.length + access.length);
+    document.getElementById("totalMovies").innerText = movies.length;
+    document.getElementById("totalAccess").innerText = access.length;
+}
+
+/* فیلتر/مرتب‌سازی */
+function getFilteredSorted(items, type){
+    const q = (document.getElementById("globalSearch").value || "").trim().toLowerCase();
+    const adminFilter = (document.getElementById("adminQuickFilter") ? document.getElementById("adminQuickFilter").value.trim().toLowerCase() : "");
+    const filterType = document.getElementById("filterType").value;
+    const sortBy = document.getElementById("sortBy").value;
+
+    let arr = items.slice();
+    if(filterType !== "all" && filterType !== type){
+        if(type !== filterType) return [];
+    }
+
+    if(q){
+        arr = arr.filter(it => {
+            const combined = (it.title + " " + (it.genre||"") + " " + (it.price||"") + " " + (it.info||"") ).toLowerCase();
+            return combined.indexOf(q) !== -1;
+        });
+    }
+
+    if(adminFilter){
+        arr = arr.filter(it => (it.title || "").toLowerCase().indexOf(adminFilter) !== -1);
+    }
+
+    arr.sort((a,b)=>{
+        if(sortBy==="newest"){
+            return (b._created||0) - (a._created||0);
+        } else if(sortBy==="oldest"){
+            return (a._created||0) - (b._created||0);
+        } else if(sortBy==="titleAsc"){
+            return (a.title||"").localeCompare(b.title||"");
+        } else if(sortBy==="titleDesc"){
+            return (b.title||"").localeCompare(a.title||"");
+        } else if(sortBy==="priceAsc"){
+            const pa = parseFloat((a.price||"").replace(/[^\d\.]/g,"")) || 0;
+            const pb = parseFloat((b.price||"").replace(/[^\d\.]/g,"")) || 0;
+            return pa - pb;
+        } else if(sortBy==="priceDesc"){
+            const pa = parseFloat((a.price||"").replace(/[^\d\.]/g,"")) || 0;
+            const pb = parseFloat((b.price||"").replace(/[^\d\.]/g,"")) || 0;
+            return pb - pa;
+        }
+        return 0;
+    });
+
+    return arr;
+}
+
+/* رندر فیلم‌ها */
+function renderMovies(){
+    const list = document.getElementById("movieList");
+    list.innerHTML = "";
+
+    let arr = getFilteredSorted(movies, "movie");
+    const total = arr.length;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE_MOVIE));
+    if(moviePage > totalPages) moviePage = totalPages;
+
+    const start = (moviePage-1)*PAGE_SIZE_MOVIE;
+    const pageItems = arr.slice(start, start + PAGE_SIZE_MOVIE);
+
+    pageItems.forEach((m,i)=>{
+        const idx = start + i;
+        list.innerHTML += `
+        <div class="card" role="article" aria-label="${escapeHtml(m.title||'بدون عنوان')}">
+            <img src="${m.img || 'data:image/svg+xml;utf8,' + encodeURIComponent(defaultSvg())}" alt="${escapeHtml(m.title||'تصویر')}" />
+            <h3>${escapeHtml(m.title||'بدون عنوان')}</h3>
+            <div class="meta">${escapeHtml(m.genre||'—')} | ${escapeHtml(m.year||'—')}</div>
+            <div class="meta">امتیاز: ${formatNumber(m.rating||0)}</div>
+            <div class="row">
+                <a href="https://t.me/mahale_store" target="_blank" class="btn-primary btn">دانلود</a>
+                <div class="actions">
+                    ${isAdmin ? `<button class="admin-btn" onclick="editItem('movie',${idx})">ویرایش</button>
+                    <button class="admin-btn" onclick="deleteItem('movie',${idx})">حذف</button>` : ''}
+                </div>
+            </div>
+        </div>
+        `;
+    });
+
+    renderPagination("moviePagination", totalPages, moviePage, (p)=>{ moviePage = p; renderMovies(); });
+}
+
+/* رندر لوازم */
+function renderAccess(){
+    const list = document.getElementById("accessList");
+    list.innerHTML = "";
+
+    let arr = getFilteredSorted(access, "access");
+    const total = arr.length;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE_ACCESS));
+    if(accessPage > totalPages) accessPage = totalPages;
+
+    const start = (accessPage-1)*PAGE_SIZE_ACCESS;
+    const pageItems = arr.slice(start, start + PAGE_SIZE_ACCESS);
+
+    pageItems.forEach((a,i)=>{
+        const idx = start + i;
+        list.innerHTML += `
+        <div class="card">
+            <img src="${a.img || 'data:image/svg+xml;utf8,' + encodeURIComponent(defaultSvg())}" alt="${escapeHtml(a.title||'تصویر')}" />
+            <h3>${escapeHtml(a.title||'بدون عنوان')}</h3>
+            <div class="price">قیمت: ${escapeHtml(a.price||'—')}</div>
+            <div class="meta">امتیاز: ${formatNumber(a.rating||0)}</div>
+            <div class="row">
+                <a href="https://t.me/mahale_store" target="_blank" class="btn-primary btn">ارتباط</a>
+                <div class="actions">
+                    ${isAdmin ? `<button class="admin-btn" onclick="editItem('access',${idx})">ویرایش</button>
+                    <button class="admin-btn" onclick="deleteItem('access',${idx})">حذف</button>` : ''}
+                </div>
+            </div>
+        </div>
+        `;
+    });
+
+    renderPagination("accessPagination", totalPages, accessPage, (p)=>{ accessPage = p; renderAccess(); });
+}
+
+function renderPagination(containerId, totalPages, currentPage, onPageClick){
+    const container = document.getElementById(containerId);
+    container.innerHTML = "";
+    for(let p=1;p<=totalPages;p++){
+        const btn = document.createElement("button");
+        btn.className = "page-btn" + (p===currentPage ? " active":"");
+        btn.innerText = p;
+        btn.onclick = ()=> onPageClick(p);
+        container.appendChild(btn);
+    }
+}
+
+/* پنل ادمین: لیست آیتم‌ها */
+function renderAdminList(){
+    const el = document.getElementById("adminList");
+    el.innerHTML = "";
+
+    const q = (document.getElementById("adminQuickFilter").value || "").trim().toLowerCase();
+
+    if(movies.length){
+        const h = document.createElement("div");
+        h.style.padding="6px";
+        h.style.color = "var(--neon)";
+        h.innerHTML = "<strong>فیلم‌ها</strong>";
+        el.appendChild(h);
+    }
+
+    movies.forEach((m,idx)=>{
+        if(q && (m.title||"").toLowerCase().indexOf(q) === -1) return;
+        const item = document.createElement("div");
+        item.className = "item";
+        item.innerHTML = `
+            <input type="checkbox" id="mcb_${idx}" ${adminSelections.movies.has(idx)?'checked':''} onchange="toggleAdminSelection('movies',${idx},this.checked)" />
+            <img src="${m.img || 'data:image/svg+xml;utf8,' + encodeURIComponent(defaultSvg())}" />
+            <div style="flex:1">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div><strong>${escapeHtml(m.title||'بدون عنوان')}</strong><div class="small" style="color:var(--muted)">${escapeHtml(m.genre||'—')}</div></div>
+                    <div style="display:flex;gap:6px">
+                        <button class="btn" onclick="editItem('movie',${idx})">ویرایش</button>
+                        <button class="btn" onclick="deleteItem('movie',${idx})">حذف</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        el.appendChild(item);
+    });
+
+    if(access.length){
+        const h2 = document.createElement("div");
+        h2.style.padding="6px";
+        h2.style.color = "var(--neon)";
+        h2.innerHTML = "<strong>لوازم جانبی</strong>";
+        el.appendChild(h2);
+    }
+
+    access.forEach((a,idx)=>{
+        if(q && (a.title||"").toLowerCase().indexOf(q) === -1) return;
+        const item = document.createElement("div");
+        item.className = "item";
+        item.innerHTML = `
+            <input type="checkbox" id="acb_${idx}" ${adminSelections.access.has(idx)?'checked':''} onchange="toggleAdminSelection('access',${idx},this.checked)" />
+            <img src="${a.img || 'data:image/svg+xml;utf8,' + encodeURIComponent(defaultSvg())}" />
+            <div style="flex:1">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div><strong>${escapeHtml(a.title||'بدون عنوان')}</strong><div class="small" style="color:var(--muted)">${escapeHtml(a.price||'—')}</div></div>
+                    <div style="display:flex;gap:6px">
+                        <button class="btn" onclick="editItem('access',${idx})">ویرایش</button>
+                        <button class="btn" onclick="deleteItem('access',${idx})">حذف</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        el.appendChild(item);
+    });
+
+    document.getElementById("adminStatMovies").innerText = movies.length;
+    document.getElementById("adminStatAccess").innerText = access.length;
+}
+
+function toggleAdminSelection(type, idx, checked){
+    if(type==="movies"){
+        if(checked) adminSelections.movies.add(idx);
+        else adminSelections.movies.delete(idx);
+    } else {
+        if(checked) adminSelections.access.add(idx);
+        else adminSelections.access.delete(idx);
+    }
+}
+
+function selectAllAdmin(){
+    movies.forEach((_,i)=>adminSelections.movies.add(i));
+    access.forEach((_,i)=>adminSelections.access.add(i));
+    renderAdminList();
+}
+function deselectAllAdmin(){
+    adminSelections = { movies: new Set(), access: new Set() };
+    renderAdminList();
+}
+
+function bulkDeleteSelected(){
+    if(!confirm("آیا می‌خواهید آیتم‌های انتخاب‌شده حذف شوند؟")) return;
+    const mIdx = Array.from(adminSelections.movies).sort((a,b)=>b-a);
+    mIdx.forEach(i => { movies.splice(i,1); });
+
+    const aIdx = Array.from(adminSelections.access).sort((a,b)=>b-a);
+    aIdx.forEach(i => { access.splice(i,1); });
+
+    saveAll();
+    adminSelections = { movies: new Set(), access: new Set() };
+    render();
+    toast("آیتم‌های انتخاب‌شده حذف شدند.");
+}
+
+function openAdminPanel(){
+    document.getElementById("adminPanel").style.display = "block";
+    document.getElementById("adminPanel").setAttribute("aria-hidden","false");
+}
+function closeAdminPanel(){
+    document.getElementById("adminPanel").style.display = "none";
+    document.getElementById("adminPanel").setAttribute("aria-hidden","true");
+}
+
+/* ورود ادمین */
+function openLogin(){
+    const u = prompt("نام کاربری (شماره یا شناسه):");
+    const p = prompt("رمز:");
+
+    const storedPass = localStorage.getItem("adminPassword") || "@Amer1400";
+    if(p === storedPass){
+        isAdmin = true;
+        render();
+        openAdminPanel();
+        toast("ورود موفق به پنل مدیریت");
+    } else {
+        alert("اطلاعات ورود اشتباه است.");
+    }
+}
+
+function changeAdminPassword(){
+    const v = document.getElementById("newAdminPass").value.trim();
+    if(!v){ alert("رمز جدید را وارد کنید"); return; }
+    localStorage.setItem("adminPassword", v);
+    document.getElementById("currentPass").innerText = v;
+    toast("رمز ادمین به‌روزرسانی شد");
+}
+document.getElementById("currentPass").innerText = localStorage.getItem("adminPassword");
+function logout(){
+    isAdmin = false;
+    closeAdminPanel();
+    render();
+    toast("خروج از پنل مدیریت انجام شد");
+}
+
+/* مودال و آپلود تصویر */
+const modal = document.getElementById("modal");
+const dropzone = document.getElementById("dropzone");
+const fileInput = document.getElementById("imgInput");
+
+dropzone.addEventListener("click", ()=> fileInput.click() );
+fileInput.addEventListener("change", (e)=> handleFile(e.target.files[0]) );
+
+dropzone.addEventListener("dragover", (e)=>{ e.preventDefault(); dropzone.classList.add("dragover"); });
+dropzone.addEventListener("dragleave", ()=>{ dropzone.classList.remove("dragover"); });
+dropzone.addEventListener("drop", (e)=>{ e.preventDefault(); dropzone.classList.remove("dragover"); const f = e.dataTransfer.files[0]; handleFile(f); });
+
+function handleFile(file){
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev){
+        currentImageData = ev.target.result;
+        showImagePreview(currentImageData);
+    };
+    reader.readAsDataURL(file);
+}
+
+function showImagePreview(data){
+    const p = document.getElementById("imgPreview");
+    p.innerHTML = `<img src="${data}" style="width:100%;height:100%;object-fit:cover;border-radius:6px">`;
+    document.getElementById("imgPreviewText").style.display = "none";
+}
+
+function openAddModal(type){
+    if(!isAdmin){ alert("فقط ادمین پس از ورود می‌تواند پست اضافه کند."); return; }
+    editIndex = null;
+    editType = type;
+    document.getElementById("modalTitle").innerText = (type==="movie"?"افزودن فیلم":"افزودن لوازم جانبی");
+    document.getElementById("titleInput").value = "";
+    document.getElementById("infoInput").value = "";
+    document.getElementById("yearInput").value = "";
+    document.getElementById("priceInput").value = "";
+    document.getElementById("ratingInput").value = 0;
+    currentImageData = null;
+    document.getElementById("imgPreview").innerHTML = '<span class="small" id="imgPreviewText">تصویری انتخاب نشده</span>';
+    document.getElementById("priceRow").style.display = (type==="access") ? "block":"none";
+    modal.style.display = "flex";
+}
+
+function closeModal(){
+    modal.style.display = "none";
+}
+
+function saveItem(){
+    if(!isAdmin){ alert("برای ذخیره باید ابتدا وارد ادمین شوید."); return; }
+
+    const t = document.getElementById("titleInput").value.trim();
+    const info = document.getElementById("infoInput").value.trim();
+    const year = document.getElementById("yearInput").value.trim();
+    const price = document.getElementById("priceInput").value.trim();
+    const rating = Number(document.getElementById("ratingInput").value) || 0;
+
+    if(!t){ alert("پر کردن فیلد عنوان ضروری است."); return; }
+
+    const now = Date.now();
+
+    if(editIndex === null){
+        if(editType==="movie"){
+            movies.push({
+                title: t,
+                genre: info,
+                year: year,
+                img: currentImageData || "",
+                rating: rating,
+                _created: now
+            });
+            toast("فیلم جدید افزوده شد");
+        } else {
+            access.push({
+                title: t,
+                price: price || info,
+                img: currentImageData || "",
+                rating: rating,
+                _created: now
+            });
+            toast("محصول جدید افزوده شد");
+        }
+    } else {
+        if(editType==="movie"){
+            const obj = movies[editIndex];
+            obj.title = t; obj.genre = info; obj.year = year;
+            if(currentImageData) obj.img = currentImageData;
+            obj.rating = rating;
+            toast("فیلم ویرایش شد");
+        } else {
+            const obj = access[editIndex];
+            obj.title = t; obj.price = price || info;
+            if(currentImageData) obj.img = currentImageData;
+            obj.rating = rating;
+            toast("لوازم ویرایش شد");
+        }
+    }
+
+    saveAll();
+    closeModal();
+    render();
+}
+
+function editItem(type, idx){
+    if(!isAdmin){ alert("فقط ادمین می‌تواند ویرایش کند."); return; }
+
+    editType = type;
+    editIndex = idx;
+
+    let obj = (type==="movie" ? movies[idx] : access[idx]);
+    if(!obj){ alert("آیتم یافت نشد"); return; }
+
+    document.getElementById("modalTitle").innerText = (type==="movie"?"ویرایش فیلم":"ویرایش لوازم");
+    document.getElementById("titleInput").value = obj.title || "";
+    document.getElementById("infoInput").value = (type==="movie"?obj.genre:obj.price) || "";
+    document.getElementById("yearInput").value = obj.year || "";
+    document.getElementById("priceInput").value = obj.price || "";
+    document.getElementById("ratingInput").value = obj.rating || 0;
+    document.getElementById("priceRow").style.display = (type==="access") ? "block":"none";
+
+    currentImageData = obj.img || null;
+    if(currentImageData) showImagePreview(currentImageData);
+    modal.style.display = "flex";
+}
+
+function deleteItem(type, idx){
+    if(!isAdmin){ alert("فقط ادمین می‌تواند حذف کند."); return; }
+    if(!confirm("آیا مطمئن هستید حذف شود؟")) return;
+    if(type==="movie"){
+        movies.splice(idx,1);
+    } else {
+        access.splice(idx,1);
+    }
+    saveAll();
+    render();
+    toast("آیتم حذف شد");
+}
+
+function saveAll(){
+    localStorage.setItem("movies", JSON.stringify(movies));
+    localStorage.setItem("access", JSON.stringify(access));
+}
+
+function exportJSON(){
+    const data = { movies: movies, access: access, exportedAt: new Date().toISOString() };
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "mahale_store_backup_" + new Date().toISOString().slice(0,19).replace(/[:T]/g,"-") + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("خروجی JSON ساخته شد");
+}
+
+function importJSON(){
+    if(!isAdmin){ alert("فقط ادمین می‌تواند وارد کند."); return; }
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "application/json";
+    input.onchange = (e)=>{
+        const f = e.target.files[0];
+        if(!f) return;
+        const reader = new FileReader();
+        reader.onload = (ev)=>{
+            try{
+                const parsed = JSON.parse(ev.target.result);
+                if(Array.isArray(parsed.movies) && Array.isArray(parsed.access)){
+                    if(confirm("می‌خواهید داده وارد شود و جایگزین شود؟ (OK = جایگزین, Cancel = الحاق)")){
+                        movies = parsed.movies;
+                        access = parsed.access;
+                    } else {
+                        movies = movies.concat(parsed.movies || []);
+                        access = access.concat(parsed.access || []);
+                    }
+                    saveAll();
+                    render();
+                    toast("واردسازی JSON انجام شد");
+                } else {
+                    alert("فرمت فایل درست نیست.");
+                }
+            }catch(err){
+                alert("خطا در خواندن فایل JSON");
+            }
+        };
+        reader.readAsText(f);
+    };
+    input.click();
+}
+
+function downloadBackup(){
+    exportJSON();
+}
+function restoreFromBackup(){
+    importJSON();
+}
+
+function clearAllData(){
+    if(!isAdmin){ alert("فقط ادمین می‌تواند همه را پاک کند."); return; }
+    if(!confirm("آیا می‌خواهید همهٔ داده‌ها پاک شوند؟ این عملیات قابل بازگشت نیست.")) return;
+    localStorage.removeItem("movies");
+    localStorage.removeItem("access");
+    movies = []; access = [];
+    saveAll();
+    render();
+    toast("همهٔ داده‌ها پاک شد");
+}
+
+document.addEventListener("keydown", (e)=>{
+    if(e.key === "Escape"){
+        if(modal.style.display === "flex") closeModal();
+        else if(document.getElementById("adminPanel").style.display === "block") closeAdminPanel();
+    }
+});
+
+function escapeHtml(s){
+    if(!s) return "";
+    return s.replace(/[&<>"']/g, function(m){ return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[m]; });
+}
+
+function defaultSvg(){
+    return `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'>
+        <rect width='100%' height='100%' fill='#111'/>
+        <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='#777' font-size='20'>تصویر ندارد</text>
+    </svg>`;
+}
+
+function migrateOldData(){
+    let changed = false;
+    movies.forEach(m => { if(!m._created){ m._created = Date.now(); changed = true; } if(!('rating' in m)){ m.rating = 0; } });
+    access.forEach(a => { if(!a._created){ a._created = Date.now(); changed = true; } if(!('rating' in a)){ a.rating = 0; } });
+    if(changed) saveAll();
+}
+
+document.getElementById("globalSearch").addEventListener("input", ()=>{
+    moviePage = 1; accessPage = 1; render();
+});
+document.getElementById("filterType").addEventListener("change", ()=>{ moviePage = 1; accessPage = 1; render(); });
+document.getElementById("sortBy").addEventListener("change", ()=>{ render(); });
+
+migrateOldData();
+loadSampleData();
+render();
+
+function toggleTheme(){
+    document.body.classList.toggle("light");
+}
+
+function loadSampleData(){
+    const sampleMovies = [
+        { title:"فیلم نمونه ۱", genre:"اکشن", year:"2021", img:"", rating:4.2, _created:Date.now()-10000000 },
+        { title:"فیلم نمونه ۲", genre:"درام", year:"2019", img:"", rating:3.8, _created:Date.now()-20000000 }
+    ];
+    const sampleAccess = [
+        { title:"هدفون X1", price:"۱۲۰٬۰۰۰ تومان", img:"", rating:4.6, _created:Date.now()-5000000 },
+        { title:"کیس محافظ", price:"۴۰٬۰۰۰ تومان", img:"", rating:4.1, _created:Date.now()-15000000 }
+    ];
+    if((localStorage.getItem("movies")||"") === "[]" && (localStorage.getItem("access")||"") === "[]"){
+        movies = sampleMovies; access = sampleAccess;
+        saveAll();
+    }
+}
+
+/* برای توسعه: دسترسی امن به داده‌ها */
+window.mahaleStore = {
+    getData: ()=> ({movies: JSON.parse(JSON.stringify(movies)), access: JSON.parse(JSON.stringify(access))}),
+    setData: (d)=> { if(d.movies) movies = d.movies; if(d.access) access = d.access; saveAll(); render(); }
+};
+</script>
+
+</body>
+</html>
